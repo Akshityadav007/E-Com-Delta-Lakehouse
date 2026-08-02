@@ -1,20 +1,30 @@
 {
   "project": "ecommerce-deltalake",
-  "version": 1.4,
+  "version": "1.5.0",
 
   "paths": {
-    "bronze": "dbfs:/mnt/ecom/bronze",
-    "silver": "dbfs:/mnt/ecom/silver",
-    "gold":   "dbfs:/mnt/ecom/gold"
+    "landing_orders": "dbfs:/mnt/ecom/landing/sql/orders/*/*/orders.csv",
+    "landing_api_orders": "dbfs:/mnt/ecom/landing/api/orders/*/*/orders.json",
+    "landing_api_products": "dbfs:/mnt/ecom/landing/api/products/*/*/products.json",
+    "bronze_orders": "dbfs:/mnt/ecom/bronze/orders",
+    "bronze_api_orders": "dbfs:/mnt/ecom/bronze/api_orders",
+    "bronze_api_products": "dbfs:/mnt/ecom/bronze/api_products",
+    "bronze_stream_orders": "dbfs:/mnt/ecom/bronze/stream_orders",
+    "silver_orders": "dbfs:/mnt/ecom/silver/orders",
+    "gold_orders_by_customer": "dbfs:/mnt/ecom/gold/orders_by_customer"
   },
 
   "checkpoints": {
     "orders": "dbfs:/mnt/ecom/checkpoints/orders",
-    "customers": "dbfs:/mnt/ecom/checkpoints/customers"
+    "stream_orders": "dbfs:/mnt/ecom/checkpoints/stream_orders"
   },
 
   "tables": {
-    "orders": "ecommerce.orders_bronze",
-    "customers": "ecommerce.customers_bronze"
+    "bronze_orders": "ecommerce.bronze_orders",
+    "bronze_api_orders": "ecommerce.bronze_api_orders",
+    "bronze_api_products": "ecommerce.bronze_api_products",
+    "bronze_stream_orders": "ecommerce.bronze_stream_orders",
+    "silver_orders": "ecommerce.silver_orders",
+    "gold_orders_by_customer": "ecommerce.gold_orders_by_customer"
   }
 }
