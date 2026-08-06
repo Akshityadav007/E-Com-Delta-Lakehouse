@@ -3,3 +3,7 @@ __pycache__/
 *.egg-info/
 *.log
 .DS_Store
+.venv/
+.databricks/
+.pytest_cache/
+PROJECT_TRACKER.local.md
