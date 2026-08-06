@@ -1,0 +1,107 @@
+{
+  "environments": {
+    "dev": {
+      "base_path": "/Workspace/Repos/${DATABRICKS_REPO_OWNER}/E-Com-Delta-Lakehouse/notebooks",
+      "catalog": "hive_metastore",
+      "database": "ecommerce_dev",
+      "storage_root": "dbfs:/mnt/ecom/dev",
+      "kafka_bootstrap_servers": "${KAFKA_BOOTSTRAP_SERVERS}",
+      "kafka_orders_topic": "ecommerce.orders.events"
+    },
+    "uat": {
+      "base_path": "/Workspace/Repos/${DATABRICKS_REPO_OWNER}/E-Com-Delta-Lakehouse/notebooks",
+      "catalog": "hive_metastore",
+      "database": "ecommerce_uat",
+      "storage_root": "dbfs:/mnt/ecom/uat",
+      "kafka_bootstrap_servers": "${KAFKA_BOOTSTRAP_SERVERS}",
+      "kafka_orders_topic": "ecommerce.orders.events"
+    },
+    "prod": {
+      "base_path": "/Workspace/Repos/${DATABRICKS_REPO_OWNER}/E-Com-Delta-Lakehouse/notebooks",
+      "catalog": "hive_metastore",
+      "database": "ecommerce",
+      "storage_root": "dbfs:/mnt/ecom/prod",
+      "kafka_bootstrap_servers": "${KAFKA_BOOTSTRAP_SERVERS}",
+      "kafka_orders_topic": "ecommerce.orders.events"
+    }
+  },
+
+  "workflows": [
+    {
+      "name": "ecommerce_ingest_sql_bronze",
+      "notebook": "bronze/ingest_orders",
+      "node_type": "Standard_F4s",
+      "workers": 0,
+      "update": true,
+      "parameters": {
+        "source_orders_path": "${storage_root}/landing/sql/orders/*/*/orders.csv",
+        "bronze_orders_path": "${storage_root}/bronze/orders",
+        "database": "${database}"
+      }
+    },
+    {
+      "name": "ecommerce_ingest_api_orders_bronze",
+      "notebook": "bronze/ingest_api_orders",
+      "node_type": "Standard_F4s",
+      "workers": 0,
+      "update": true,
+      "parameters": {
+        "source_api_orders_path": "${storage_root}/landing/api/orders/*/*/orders.json",
+        "bronze_api_orders_path": "${storage_root}/bronze/api_orders",
+        "database": "${database}"
+      }
+    },
+    {
+      "name": "ecommerce_ingest_api_products_bronze",
+      "notebook": "bronze/ingest_api_products",
+      "node_type": "Standard_F4s",
+      "workers": 0,
+      "update": true,
+      "parameters": {
+        "source_api_products_path": "${storage_root}/landing/api/products/*/*/products.json",
+        "bronze_api_products_path": "${storage_root}/bronze/api_products",
+        "database": "${database}"
+      }
+    },
+    {
+      "name": "ecommerce_stream_kafka_orders_bronze",
+      "notebook": "bronze/stream_kafka_orders",
+      "node_type": "Standard_F4s",
+      "workers": 0,
+      "update": true,
+      "parameters": {
+        "kafka_bootstrap_servers": "${kafka_bootstrap_servers}",
+        "kafka_orders_topic": "${kafka_orders_topic}",
+        "bronze_stream_orders_path": "${storage_root}/bronze/stream_orders",
+        "stream_checkpoint_path": "${storage_root}/checkpoints/stream_orders",
+        "database": "${database}"
+      }
+    },
+    {
+      "name": "ecommerce_silver_transform",
+      "notebook": "silver/transform_orders",
+      "node_type": "Standard_F4s",
+      "workers": 0,
+      "update": true,
+      "parameters": {
+        "bronze_orders_path": "${storage_root}/bronze/orders",
+        "bronze_api_orders_path": "${storage_root}/bronze/api_orders",
+        "bronze_stream_orders_path": "${storage_root}/bronze/stream_orders",
+        "silver_orders_path": "${storage_root}/silver/orders",
+        "database": "${database}"
+      }
+    },
+    {
+      "name": "ecommerce_gold_aggregations",
+      "notebook": "gold/aggregate_orders",
+      "node_type": "Standard_F4s",
+      "workers": 0,
+      "update": true,
+      "parameters": {
+        "silver_orders_path": "${storage_root}/silver/orders",
+        "gold_orders_by_customer_path": "${storage_root}/gold/orders_by_customer",
+        "database": "${database}"
+      }
+    }
+  ]
+}
