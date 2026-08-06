@@ -48,7 +48,7 @@ def build_job_definition(wf, base_path):
             "notebook_path": notebook_path,
             "base_parameters": wf.get("parameters", {}),
         },
-        "job_cluster_key": "job_cluster",
+        "job_cluster_key": "job_cluster"
     }
 
     cluster = {
@@ -62,7 +62,9 @@ def build_job_definition(wf, base_path):
             "spark.databricks.cluster.profile": "singleNode",
             "spark.master": "local[*]",
         }
-        cluster["custom_tags"] = {"ResourceClass": "SingleNode"}
+        cluster["custom_tags"] = {
+            "ResourceClass": "SingleNode"
+        }
 
     job = {
         "name": wf["name"],
@@ -70,9 +72,9 @@ def build_job_definition(wf, base_path):
         "job_clusters": [
             {
                 "job_cluster_key": "job_cluster",
-                "new_cluster": cluster,
+                "new_cluster": cluster
             }
-        ],
+        ]
     }
 
     if wf.get("tags"):
@@ -136,7 +138,7 @@ def deploy(host, token, workflows, base_path):
                 token,
                 "POST",
                 "/jobs/reset",
-                {"job_id": job_id, "new_settings": payload},
+                {"job_id": job_id, "new_settings": payload}
             )
             print(f"[UPDATED] {name}")
         else:

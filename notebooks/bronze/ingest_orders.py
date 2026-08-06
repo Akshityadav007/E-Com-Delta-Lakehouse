@@ -55,4 +55,4 @@ spark.sql(
     """
 )
 
-print(f"Bronze SQL orders ingestion completed: {orders.count()} rows -> {bronze_orders_path}")
+print(f"Bronze orders ingestion completed: {orders.count()} rows -> {bronze_orders_path}")

@@ -25,7 +25,6 @@ bronze_stream_orders_path = get_widget("bronze_stream_orders_path", "dbfs:/mnt/e
 silver_orders_path = get_widget("silver_orders_path", "dbfs:/mnt/ecom/dev/silver/orders")
 database = get_widget("database", "ecommerce_dev")
 
-
 def read_optional_delta(path, select_exprs):
     try:
         return spark.read.format("delta").load(path).selectExpr(*select_exprs)

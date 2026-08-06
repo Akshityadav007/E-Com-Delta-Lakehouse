@@ -25,6 +25,7 @@
       "kafka_orders_topic": "ecommerce.orders.events"
     }
   },
+
   "workflows": [
     {
       "name": "ecommerce_ingest_sql_bronze",
