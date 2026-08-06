@@ -1,17 +1,19 @@
 # E-Commerce Delta Lake Pipeline (DEV -> UAT -> PROD)
 
-This project is a versioned, multi-environment Databricks pipeline with CI/CD.
+This project is a fully versioned, multi-environment Databricks pipeline with CI/CD.
+- DEV -> manual updates
+- UAT & PROD -> auto-updated only via PR merges
+- Workflow deployment controlled by `config/databricks_config.json`
+- Version handled inside `config/config.json`
 
 It is the Databricks/Delta Lake sub-project for the Airflow ingestion project. Airflow lands SQL extracts as CSV files and API extracts as JSON files, while Kafka/Redpanda supplies streaming order events. These Databricks jobs build the Bronze, Silver, and Gold Delta layers.
 
 ## Branch Strategy
-
-- `feature/*` -> `dev` (PR required)
-- `dev` -> `uat` (PR)
-- `uat` -> `prod` (PR, approval required)
+- feature/* -> dev (PR required)
+- dev -> uat (PR)
+- uat -> prod (PR, approval required)
 
 ## Folders
-
 - `notebooks/` - Databricks notebooks for Bronze, Silver, and Gold processing.
 - `src/` - reusable Spark helpers.
 - `config/` - environment and workflow configuration.
@@ -58,7 +60,7 @@ Each protected GitHub environment should define:
 - `DATABRICKS_HOST`
 - `DATABRICKS_TOKEN`
 
-Optional repository/environment variables:
+Optional repository/environment variable:
 
 - `DATABRICKS_REPO_OWNER`
 - `KAFKA_BOOTSTRAP_SERVERS`
